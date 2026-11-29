@@ -43,8 +43,12 @@ local function load_scheme(path)
   local chunk, err = loadstring(source, '@' .. path)
   if not chunk then return nil, err end
 
-  local captured = { background = nil }
+  local captured = { background = nil, hl = {} }
   local fake_vim = {
+    api = {
+      nvim_set_hl = function(_, group, data) captured.hl[group] = data end,
+      nvim_get_hl = function(_, opts) return captured.hl[opts.name] or { fg = 0 } end,
+    },
     o = setmetatable({}, {
       __index = function(_, k) return captured[k] end,
       __newindex = function(_, k, v) captured[k] = v end,
@@ -80,6 +84,7 @@ local function load_scheme(path)
     palette = captured.palette,
     name = captured.colors_name,
     background = captured.background,
+    hl = captured.hl,
     path = path,
   }
 end
@@ -161,6 +166,29 @@ for _, entry in ipairs(entries) do
         end
       end
 
+      -- Transparency: Normal has no background, NormalNC follows it, and every
+      -- inverse-text group uses the pane background instead of the canvas hex.
+      local pane = entry.tokens.terminalBg
+      local normal = actual.hl.Normal
+      if type(normal) ~= 'table' then
+        fail('%s: Normal is not redefined', entry.id)
+      else
+        if normal.bg ~= 'NONE' then fail('%s: Normal bg is %s, expected NONE', entry.id, tostring(normal.bg)) end
+        if normal.fg ~= expected.fg then fail('%s: Normal fg is %s, expected %s', entry.id, tostring(normal.fg), expected.fg) end
+      end
+      local normal_nc = actual.hl.NormalNC
+      if type(normal_nc) ~= 'table' or normal_nc.link ~= 'Normal' then
+        fail('%s: NormalNC does not link to Normal', entry.id)
+      end
+      for _, group in ipairs(lib.inverse_groups()) do
+        local hl = actual.hl[group]
+        if type(hl) ~= 'table' then
+          fail('%s: %s was not retargeted', entry.id, group)
+        elseif hl.fg ~= pane then
+          fail('%s: %s fg is %s, expected pane %s', entry.id, group, tostring(hl.fg), pane)
+        end
+      end
+
       -- Consistency checks on the *file* contents, not the derived ones.
       for _, problem in ipairs(lib.check_palette(entry, actual.palette)) do
         failures[#failures + 1] = problem
@@ -189,7 +217,7 @@ if opts.apply then
 
   -- slot -> highlight group it must land on (checked through links).
   local EXPECT = {
-    { 'Normal', 'fg', 'fg' }, { 'Normal', 'bg', 'bg' },
+    { 'Normal', 'fg', 'fg' },
     { 'CursorLine', 'bg', 'bg_mid' },
     { 'ColorColumn', 'bg', 'bg_mid2' },
     { 'Visual', 'bg', 'bg_mid2' },
@@ -200,7 +228,7 @@ if opts.apply then
     { 'StatusLine', 'fg', 'fg_mid' }, { 'StatusLine', 'bg', 'accent_bg' },
     { 'StatusLineNC', 'fg', 'fg_mid' }, { 'StatusLineNC', 'bg', 'bg_edge' },
     { 'FloatBorder', 'fg', 'accent' }, { 'FloatBorder', 'bg', 'bg_edge' },
-    { 'Search', 'fg', 'bg' }, { 'Search', 'bg', 'accent' },
+    { 'Search', 'bg', 'accent' },
     { 'ErrorMsg', 'fg', 'red' },
     { 'WarningMsg', 'fg', 'yellow' },
     { 'Directory', 'fg', 'azure' },
@@ -230,6 +258,17 @@ if opts.apply then
           fail('%s: %s.%s is %s, expected %s (%s)', entry.id, group, channel,
             got and ('#%06x'):format(got) or 'nil', row.palette[slot], slot)
         end
+      end
+
+      local normal_applied = vim.api.nvim_get_hl(0, { name = 'Normal', link = false })
+      if normal_applied.bg ~= nil then
+        fail('%s: Normal has a background after apply', entry.id)
+      end
+      local pane_applied = tonumber(entry.tokens.terminalBg:sub(2), 16)
+      local search_applied = vim.api.nvim_get_hl(0, { name = 'Search', link = false })
+      if search_applied.fg ~= pane_applied then
+        fail('%s: Search fg is %s, expected pane %s', entry.id,
+          search_applied.fg and ('#%06x'):format(search_applied.fg) or 'nil', entry.tokens.terminalBg)
       end
 
       -- `mini.hues` derives the terminal palette from the same slots.
@@ -309,5 +348,5 @@ if #failures > 0 then
   for _, f in ipairs(failures) do io.write('  ' .. f .. '\n') end
   os.exit(1)
 end
-io.write('OK: every slot matches Rex and all consistency checks pass\n')
+io.write('OK: every slot matches Rex, transparency applies, and all checks pass\n')
 if opts.check_source then io.write('OK: Rex tokens are unchanged since the snapshot\n') end

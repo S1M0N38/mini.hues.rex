@@ -42,6 +42,7 @@
         "successContainer": "#10292d",
         "surface": "#0a141d",
         "surfaceRaised": "#16202a",
+        "terminalBg": "#0a141d",
         "terminalBright": "#dcebf3",
         "warningContainer": "#212727"
       }
@@ -84,6 +85,7 @@
         "successContainer": "#eaefea",
         "surface": "#fafbfd",
         "surfaceRaised": "#fbfcfe",
+        "terminalBg": "#fafbfd",
         "terminalBright": "#ffffff",
         "warningContainer": "#f3f1ec"
       }
@@ -126,6 +128,7 @@
         "successContainer": "#232f2d",
         "surface": "#181c1e",
         "surfaceRaised": "#25282a",
+        "terminalBg": "#181c1e",
         "terminalBright": "#e5eded",
         "warningContainer": "#2e2d28"
       }
@@ -168,6 +171,7 @@
         "successContainer": "#f0ebd2",
         "surface": "#fcf6e6",
         "surfaceRaised": "#fdf8eb",
+        "terminalBg": "#fcf6e6",
         "terminalBright": "#fffcf2",
         "warningContainer": "#f4ead1"
       }
@@ -210,6 +214,7 @@
         "successContainer": "#2a2411",
         "surface": "#18130d",
         "surfaceRaised": "#241f18",
+        "terminalBg": "#18130d",
         "terminalBright": "#ffe8c2",
         "warningContainer": "#332512"
       }
@@ -252,6 +257,7 @@
         "successContainer": "#282a26",
         "surface": "#1a1a1a",
         "surfaceRaised": "#262626",
+        "terminalBg": "#1a1a1a",
         "terminalBright": "#efece7",
         "warningContainer": "#2f2b25"
       }
@@ -294,6 +300,7 @@
         "successContainer": "#27251f",
         "surface": "#191415",
         "surfaceRaised": "#252021",
+        "terminalBg": "#191415",
         "terminalBright": "#f2e7e3",
         "warningContainer": "#32241c"
       }
@@ -336,6 +343,7 @@
         "successContainer": "#ebebdf",
         "surface": "#fbf8f2",
         "surfaceRaised": "#fcfaf5",
+        "terminalBg": "#fbf8f2",
         "terminalBright": "#fefcf7",
         "warningContainer": "#f2ebdf"
       }
@@ -378,6 +386,7 @@
         "successContainer": "#1f2b28",
         "surface": "#141920",
         "surfaceRaised": "#20252c",
+        "terminalBg": "#141920",
         "terminalBright": "#e2eaf2",
         "warningContainer": "#2a2a28"
       }
@@ -420,6 +429,7 @@
         "successContainer": "#2a271d",
         "surface": "#1b1614",
         "surfaceRaised": "#272220",
+        "terminalBg": "#1b1614",
         "terminalBright": "#f3e8e0",
         "warningContainer": "#33261c"
       }
@@ -462,6 +472,7 @@
         "successContainer": "#e0eee7",
         "surface": "#f4fbf8",
         "surfaceRaised": "#f6fbfa",
+        "terminalBg": "#f4fbf8",
         "terminalBright": "#fbfffd",
         "warningContainer": "#e8eee6"
       }
@@ -504,6 +515,7 @@
         "successContainer": "#232c33",
         "surface": "#181422",
         "surfaceRaised": "#24202f",
+        "terminalBg": "#181422",
         "terminalBright": "#f0eaf9",
         "warningContainer": "#322a2e"
       }
@@ -546,6 +558,7 @@
         "successContainer": "#1f2d33",
         "surface": "#151a26",
         "surfaceRaised": "#202734",
+        "terminalBg": "#151a26",
         "terminalBright": "#e6ecf7",
         "warningContainer": "#2b2c30"
       }
@@ -588,6 +601,7 @@
         "successContainer": "#ecf3ed",
         "surface": "#fafbfd",
         "surfaceRaised": "#fbfcfe",
+        "terminalBg": "#fafbfd",
         "terminalBright": "#ffffff",
         "warningContainer": "#f8f4ef"
       }
@@ -630,6 +644,7 @@
         "successContainer": "#29312a",
         "surface": "#1b1f1c",
         "surfaceRaised": "#282c29",
+        "terminalBg": "#1b1f1c",
         "terminalBright": "#e8ede8",
         "warningContainer": "#313128"
       }
@@ -672,6 +687,7 @@
         "successContainer": "#e9ebed",
         "surface": "#f9f7fc",
         "surfaceRaised": "#faf8fd",
+        "terminalBg": "#f9f7fc",
         "terminalBright": "#fefdff",
         "warningContainer": "#eee8e9"
       }
@@ -714,6 +730,7 @@
         "successContainer": "#162822",
         "surface": "#0f1319",
         "surfaceRaised": "#1e2023",
+        "terminalBg": "#0d1117",
         "terminalBright": "#ffffff",
         "warningContainer": "#27241f"
       }
@@ -756,6 +773,7 @@
         "successContainer": "#e5ede6",
         "surface": "#f8f9fb",
         "surfaceRaised": "#fafbfc",
+        "terminalBg": "#ffffff",
         "terminalBright": "#8c959f",
         "warningContainer": "#f5ede5"
       }
@@ -798,6 +816,7 @@
         "successContainer": "#1d2a2b",
         "surface": "#12181f",
         "surfaceRaised": "#1e242b",
+        "terminalBg": "#12181f",
         "terminalBright": "#e6eef5",
         "warningContainer": "#292a29"
       }
@@ -840,6 +859,7 @@
         "successContainer": "#243127",
         "surface": "#181e1a",
         "surfaceRaised": "#242b27",
+        "terminalBg": "#181e1a",
         "terminalBright": "#e2ece2",
         "warningContainer": "#2c2f24"
       }
@@ -882,6 +902,7 @@
         "successContainer": "#1d2e1e",
         "surface": "#141b14",
         "surfaceRaised": "#1f2720",
+        "terminalBg": "#141b14",
         "terminalBright": "#e4eee1",
         "warningContainer": "#292d1c"
       }
@@ -924,6 +945,7 @@
         "successContainer": "#192928",
         "surface": "#111118",
         "surfaceRaised": "#1d1d25",
+        "terminalBg": "#111118",
         "terminalBright": "#f0f2ff",
         "warningContainer": "#2c2724"
       }
@@ -966,6 +988,7 @@
         "successContainer": "#e4e7e1",
         "surface": "#f5f5f3",
         "surfaceRaised": "#f7f7f5",
+        "terminalBg": "#f5f5f3",
         "terminalBright": "#fdfdfb",
         "warningContainer": "#eae8e1"
       }
@@ -1008,6 +1031,7 @@
         "successContainer": "#2a2927",
         "surface": "#1d161a",
         "surfaceRaised": "#292226",
+        "terminalBg": "#1d161a",
         "terminalBright": "#f5e9ee",
         "warningContainer": "#342725"
       }
@@ -1050,6 +1074,7 @@
         "successContainer": "#e7f0e1",
         "surface": "#f7fbf3",
         "surfaceRaised": "#f8fbf5",
+        "terminalBg": "#f7fbf3",
         "terminalBright": "#fcfef9",
         "warningContainer": "#ebeddd"
       }
@@ -1092,6 +1117,7 @@
         "successContainer": "#2b2520",
         "surface": "#1d1416",
         "surfaceRaised": "#292022",
+        "terminalBg": "#1d1416",
         "terminalBright": "#f1e4dd",
         "warningContainer": "#33241e"
       }
@@ -1134,6 +1160,7 @@
         "successContainer": "#f1ebe0",
         "surface": "#fef6f1",
         "surfaceRaised": "#fef8f4",
+        "terminalBg": "#fef6f1",
         "terminalBright": "#fffaf6",
         "warningContainer": "#f4e7db"
       }
@@ -1176,6 +1203,7 @@
         "successContainer": "#192e29",
         "surface": "#111a1c",
         "surfaceRaised": "#1d2628",
+        "terminalBg": "#111a1c",
         "terminalBright": "#dfeeee",
         "warningContainer": "#272c25"
       }
@@ -1218,6 +1246,7 @@
         "successContainer": "#152c17",
         "surface": "#0f1610",
         "surfaceRaised": "#1a221c",
+        "terminalBg": "#0f1610",
         "terminalBright": "#d2f5d2",
         "warningContainer": "#1e2d19"
       }
@@ -1260,6 +1289,7 @@
         "successContainer": "#172c2a",
         "surface": "#0f1419",
         "surfaceRaised": "#1b2026",
+        "terminalBg": "#0f1419",
         "terminalBright": "#e8f1f7",
         "warningContainer": "#272924"
       }
@@ -1302,6 +1332,7 @@
         "successContainer": "#e9f0ec",
         "surface": "#f8fbfc",
         "surfaceRaised": "#fafcfc",
+        "terminalBg": "#f8fbfc",
         "terminalBright": "#ffffff",
         "warningContainer": "#f0eeea"
       }
@@ -1344,6 +1375,7 @@
         "successContainer": "#28261a",
         "surface": "#1a1511",
         "surfaceRaised": "#26211d",
+        "terminalBg": "#1a1511",
         "terminalBright": "#efe3d5",
         "warningContainer": "#2f2519"
       }
@@ -1386,6 +1418,7 @@
         "successContainer": "#252a2d",
         "surface": "#171723",
         "surfaceRaised": "#232330",
+        "terminalBg": "#171723",
         "terminalBright": "#f1ecdf",
         "warningContainer": "#322c2c"
       }
@@ -1428,6 +1461,7 @@
         "successContainer": "#222222",
         "surface": "#171717",
         "surfaceRaised": "#232323",
+        "terminalBg": "#171717",
         "terminalBright": "#f4f4f4",
         "warningContainer": "#292929"
       }
@@ -1470,6 +1504,7 @@
         "successContainer": "#ebebeb",
         "surface": "#f5f7f9",
         "surfaceRaised": "#f7f9fa",
+        "terminalBg": "#f5f7f9",
         "terminalBright": "#f4f4f4",
         "warningContainer": "#e2e2e2"
       }
@@ -1512,6 +1547,7 @@
         "successContainer": "#2a291f",
         "surface": "#1b1816",
         "surfaceRaised": "#272422",
+        "terminalBg": "#1b1816",
         "terminalBright": "#f2e9dc",
         "warningContainer": "#32281e"
       }
@@ -1554,6 +1590,7 @@
         "successContainer": "#1e241c",
         "surface": "#0e0e0e",
         "surfaceRaised": "#191919",
+        "terminalBg": "#0e0e0e",
         "terminalBright": "#ffffff",
         "warningContainer": "#262217"
       }
@@ -1596,6 +1633,7 @@
         "successContainer": "#e9e7d4",
         "surface": "#faf5ea",
         "surfaceRaised": "#fbf7ee",
+        "terminalBg": "#faf5ea",
         "terminalBright": "#fdfaf1",
         "warningContainer": "#eee6d2"
       }
@@ -1638,6 +1676,7 @@
         "successContainer": "#eae5d6",
         "surface": "#fbf3ec",
         "surfaceRaised": "#fbf5f0",
+        "terminalBg": "#fbf3ec",
         "terminalBright": "#fefaf5",
         "warningContainer": "#f1e5d7"
       }
@@ -1680,6 +1719,7 @@
         "successContainer": "#272932",
         "surface": "#1b1525",
         "surfaceRaised": "#272232",
+        "terminalBg": "#1b1525",
         "terminalBright": "#ede6f7",
         "warningContainer": "#312730"
       }
@@ -1722,6 +1762,7 @@
         "successContainer": "#314646",
         "surface": "#2c2f3c",
         "surfaceRaised": "#393c4a",
+        "terminalBg": "#2c2f3c",
         "terminalBright": "#fdfdfa",
         "warningContainer": "#434647"
       }

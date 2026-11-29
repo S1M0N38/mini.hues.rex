@@ -1,4 +1,5 @@
 -- Rex "Newsprint Fog" (light) for mini.hues
+-- Transparent: the pane surface Rex draws shows through.
 
 if vim.o.background ~= 'light' then vim.o.background = 'light' end
 
@@ -43,5 +44,35 @@ local palette = {
 }
 
 require('mini.hues').apply_palette(palette)
+
+-- Leave the background to the terminal: Rex paints the pane surface and dims
+-- unfocused panes, like a TUI whose cells use the default background (pi).
+-- Inverse text is built with `fg = bg`; point it at the pane instead.
+local pane = '#f5f5f3'
+
+local function retarget(group)
+  local hl = vim.api.nvim_get_hl(0, { name = group, link = false, create = false })
+  if hl.fg == nil then return end
+  hl.fg = pane
+  vim.api.nvim_set_hl(0, group, hl)
+end
+
+vim.api.nvim_set_hl(0, 'Normal', { fg = palette.fg, bg = 'NONE' })
+vim.api.nvim_set_hl(0, 'NormalNC', { link = 'Normal' })
+
+for _, group in ipairs({
+  'BufferLineTab', 'BufferLineTabSelected', 'BufferTabpages', 'CurSearch',
+  'Cursor', 'Ignore', 'IncSearch', 'MCursor', 'MasonHeader',
+  'MasonHeaderSecondary', 'MasonHighlightBlock',
+  'MasonHighlightBlockSecondary', 'MasonMutedBlock', 'MasonMutedBlockBold',
+  'MiniHipatternsFixme', 'MiniHipatternsHack', 'MiniHipatternsNote',
+  'MiniHipatternsTodo', 'MiniStatuslineModeCommand',
+  'MiniStatuslineModeInsert', 'MiniStatuslineModeNormal',
+  'MiniStatuslineModeOther', 'MiniStatuslineModeReplace',
+  'MiniStatuslineModeVisual', 'MiniTablineModifiedCurrent',
+  'MiniTablineTabpagesection', 'PounceAccept', 'PounceAcceptBest',
+  'PounceGap', 'PounceMatch', 'Search', 'Sneak', 'SneakLabel', 'SneakScope',
+  'Substitute', 'lCursor',
+}) do retarget(group) end
 
 vim.g.colors_name = 'newsprint-fog'

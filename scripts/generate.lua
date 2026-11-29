@@ -44,6 +44,7 @@ local function render_scheme(entry, palette, origin)
   local function add(line) out[#out + 1] = line end
 
   add(('-- Rex "%s" (%s) for mini.hues'):format(entry.name, entry.appearance))
+  add('-- Transparent: the pane surface Rex draws shows through.')
   add('')
   add(("if vim.o.background ~= '%s' then vim.o.background = '%s' end"):format(entry.appearance, entry.appearance))
   add('')
@@ -62,6 +63,36 @@ local function render_scheme(entry, palette, origin)
   add('}')
   add('')
   add("require('mini.hues').apply_palette(palette)")
+  add('')
+
+  -- Transparent background: Rex owns the pane surface (and dims unfocused
+  -- panes), so leave Normal background-less like a TUI using the terminal
+  -- default. mini.hues builds inverse text with `fg = bg`; retarget it to the
+  -- pane colour, otherwise it would keep the canvas hex.
+  add('-- Leave the background to the terminal: Rex paints the pane surface and dims')
+  add('-- unfocused panes, like a TUI whose cells use the default background (pi).')
+  add('-- Inverse text is built with `fg = bg`; point it at the pane instead.')
+  add(("local pane = '%s'"):format(entry.tokens.terminalBg))
+  add('')
+  add('local function retarget(group)')
+  add('  local hl = vim.api.nvim_get_hl(0, { name = group, link = false, create = false })')
+  add('  if hl.fg == nil then return end')
+  add('  hl.fg = pane')
+  add('  vim.api.nvim_set_hl(0, group, hl)')
+  add('end')
+  add('')
+  add("vim.api.nvim_set_hl(0, 'Normal', { fg = palette.fg, bg = 'NONE' })")
+  add("vim.api.nvim_set_hl(0, 'NormalNC', { link = 'Normal' })")
+  add('')
+  add('for _, group in ipairs({')
+  local line = ' '
+  for _, group in ipairs(lib.inverse_groups()) do
+    local piece = (" '%s',"):format(group)
+    if #line + #piece > 78 then add(line); line = ' ' end
+    line = line .. piece
+  end
+  add(line)
+  add('}) do retarget(group) end')
   add('')
   add(("vim.g.colors_name = '%s'"):format(name))
   add('')

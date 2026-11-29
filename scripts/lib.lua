@@ -116,6 +116,7 @@ function M.lightness_delta(hex, bg) return M.lightness(hex) - M.lightness(bg) en
 -- which is what a terminal (and Neovim) actually renders. We use sRGB.
 local CSS_TOKENS = {
   surface = '--super-pane',
+  terminalBg = '--super-term-bg',
   surfaceRaised = '--super-raised',
   strokeSubtle = '--super-border',
   stroke = '--super-border-strong',
@@ -398,6 +399,20 @@ function M.read_file(path)
   local content = fh:read('*a')
   fh:close()
   return content
+end
+
+--- Highlight groups `mini.hues` paints with `fg = p.bg` (inverse text on a
+--- coloured fill). With a transparent `Normal` they must use the pane background
+--- instead of the palette's canvas hex. Parsed from the vendored `mini.nvim` so
+--- the list tracks the version.
+function M.inverse_groups()
+  local path = M.root .. '/repos/mini.nvim/lua/mini/hues.lua'
+  local groups, seen = { 'Ignore' }, { Ignore = true }
+  for name in M.read_file(path):gmatch("hi%('([^']+)',%s*{[^}]*fg%s*=%s*p%.bg%s*,") do
+    if not seen[name] then seen[name] = true; groups[#groups + 1] = name end
+  end
+  table.sort(groups)
+  return groups
 end
 
 --- Read Rex's `themes.json` and reduce every theme.

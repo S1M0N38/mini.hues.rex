@@ -15,6 +15,9 @@ Then `:colorscheme sunlit-parchment` — scheme names are Rex theme ids. Needs `
 
 ## Regenerate
 
+Needs a `mini.nvim` clone at `repos/mini.nvim` (ignored by git) for
+`mini.colors` and the inverse-group list read from `lua/mini/hues.lua`.
+
 1. Update the repo-root `themes.json` snapshot with
    `/Applications/Rex.app/Contents/Resources/SuperUI_SuperDesignTokens.bundle/Contents/Resources/themes.json`
 2. Regenerate with `nvim -l scripts/generate.lua`,
